@@ -44,10 +44,8 @@ window.eduNova = (() => {
   const opts = (list, val) => list.map(([v, t]) => `<option value="${v}" ${String(val) === String(v) ? "selected" : ""}>${t}</option>`).join("");
 
   function panelHtml(active) {
-    const counts = questionEngine.customCount();
-    const custom = Object.values(counts).reduce((a, b) => a + b, 0);
     return `<div class="eduBox">
-      <div class="eduHead"><b>我的题库 · edu-bank</b><small>与植物大战僵尸共享题库 / 统计 / 错题本${custom ? " · 自定义 " + custom + " 题" : ""}</small></div>
+      <div class="eduHead"><b>我的题库 · edu-bank</b></div>
       <div class="eduFields">
         <label>学科<select id="eduSubject">${opts(SUBJECTS, cfg.subject)}</select></label>
         <label>年级<select id="eduGrade">${opts(GRADES, cfg.grade)}</select></label>
@@ -95,7 +93,7 @@ window.eduNova = (() => {
           const rows = Array.isArray(raw) ? raw : raw[subject] || Object.values(raw)[0];
           const n = questionEngine.importBank(subject, rows);
           cache = null;
-          dialog(`<p>已导入 ${n} 道题到「${NAMES[subject] || subject}」题库，与植物大战僵尸共享。</p>`);
+          dialog(`<p>已导入 ${n} 道题到「${NAMES[subject] || subject}」题库。</p>`);
         } catch (err) {
           dialog(`<p>导入失败：${String(err.message || err)}</p><p>格式参考：${JSON.stringify(BANK_TEMPLATE).slice(0, 400)}</p>`);
         }
